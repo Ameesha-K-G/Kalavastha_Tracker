@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalavastha Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-gradient-bg"></div>
+    
+    <div class="dashboard-wrapper">
+        <header class="app-header">
+            <div class="brand">
+                <i class="fa-solid fa-cloud-bolt brand-logo"></i>
+                <span>Kalavastha Tracker</span>
+            </div>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="city-input" placeholder="Search city or local village...">
+                <button id="locate-btn" title="Use current location">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="error-toast" id="error-box">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="error-message">Location not found. Try checking the spelling or coordinate data.</span>
+        </div>
+
+        <main class="bento-grid" id="weather-box">
+            
+            <div class="bento-card hero-card">
+                <div class="card-header">
+                    <div class="location-meta">
+                        <h1 id="location-name">Detecting Location...</h1>
+                        <p id="current-date">Loading date details...</p>
+                    </div>
+                    <div class="live-tag">LIVE</div>
+                </div>
+                
+                <div class="hero-body">
+                    <div class="temp-display">
+                        <span id="temperature">--</span><span class="degree-symbol">°</span>
+                    </div>
+                    <div class="weather-visual">
+                        <i id="weather-icon" class="fa-solid fa-cloud-sun icon-pulse"></i>
+                        <p id="weather-description">Patience while updating</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-row">
+                <div class="bento-card metric-card">
+                    <div class="metric-icon-wrapper humidity-bg">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div class="metric-info">
+                        <p class="metric-label">Relative Humidity</p>
+                        <h3 id="humidity-value" class="metric-data">--</h3>
+                    </div>
+                </div>
+
+                <div class="bento-card metric-card">
+                    <div class="metric-icon-wrapper wind-bg">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <div class="metric-info">
+                        <p class="metric-label">Wind Velocity</p>
+                        <h3 id="wind-value" class="metric-data">--</h3>
+                    </div>
+                </div>
+
+                <div class="bento-card metric-card">
+                    <div class="metric-icon-wrapper rain-bg">
+                        <i class="fa-solid fa-cloud-rain"></i>
+                    </div>
+                    <div class="metric-info">
+                        <p class="metric-label">Chance of Rain</p>
+                        <h3 id="rain-value" class="metric-data">--</h3>
+                    </div>
+                </div>
+            </div>
+
+            
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+/* Core Configurations */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: #0b0f19;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Dynamic Ambient Glow Backdrops */
+.app-gradient-bg {
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle at 20% 30%, rgba(47, 84, 235, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(154, 18, 179, 0.12) 0%, transparent 45%);
+    z-index: -1;
+}
+
+/* Master Layout Dashboard Panel */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Navigation & Interactive Header Components */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0 4px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-logo {
+    color: #4f46e5;
+    font-size: 24px;
+}
+
+/* Search Bar Shell and Hover Interactions */
+.search-container {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 6px 14px;
+    min-width: 320px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-container:focus-within {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(79, 70, 229, 0.6);
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.25);
+}
+
+.search-icon {
+    color: rgba(255, 255, 255, 0.4);
+    margin-right: 10px;
+}
+
+.search-container input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+    font-weight: 400;
+}
+
+.search-container input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+#locate-btn {
+    background: transparent;
+    border: none;
+    color: #4f46e5;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.2s ease;
+}
+
+#locate-btn:hover {
+    transform: scale(1.15) rotate(90deg);
+    color: #818cf8;
+}
+
+/* Error States Styling */
+.error-toast {
+    display: none;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #fca5a5;
+    gap: 10px;
+    align-items: center;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Bento Layout Grid Core Logic */
+/* Optimized Master Layout Grid */
+.bento-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Controls the uniform spacing between major rows */
+}
+
+.bento-card {
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 20px; /* Reduced padding slightly to give metrics more breathing room */
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.bento-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Main Hero Layout */
+.hero-card {
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.8) 0%, rgba(30, 27, 75, 0.4) 100%);
+}
+
+/* This row keeps Humidity, Wind, and Rain on the exact same line */
+.metrics-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px; /* Adjust this value to alter the spacing between your metric cards */
+    width: 100%;
+}
+
+.metrics-row .metric-card {
+    flex: 1; /* Makes all 3 cards exactly equal in width */
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Inner spacing between icon and text */
+}
+
+.metric-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.humidity-bg { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
+.wind-bg { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+.rain-bg { background: rgba(96, 165, 250, 0.15); color: #60a5fa; }
+
+.metric-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    white-space: nowrap; /* Prevents text from breaking weirdly */
+}
+
+.metric-data {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 1px;
+}
+
+/* Insight Card Adjustment */
+.insight-card {
+    background: radial-gradient(100% 100% at 0% 0%, rgba(79, 70, 229, 0.15) 0%, rgba(17, 24, 39, 0.6) 100%);
+}
+
+/* Responsive Mobile Layout Fixes */
+@media (max-width: 650px) {
+    .metrics-row {
+        flex-direction: column; /* Stacks cards into a neat column only on small phone screens */
+        gap: 12px;
+    }
+    
+    .search-container {
+        width: 100%;
+    }
+}
